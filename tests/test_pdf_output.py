@@ -122,7 +122,7 @@ def test_bokor_renders_in_a_sane_page_count():
 @_needs_bokor
 def test_bokors_points_block_reads_the_6e_figures_not_hds():
     """PDF inherits from HTML via `to_html(stylesheet=...)` -- this is that
-    inheritance verified, not assumed. HD's own `available_points` would
+    inheritance verified, not assumed. Hero Designer's own figure would
     report 39 for Bokor; if the PDF path silently fell back to it (a
     plausible regression given the two live side by side on Totals), this
     would still be "some number" without this exact-value check."""

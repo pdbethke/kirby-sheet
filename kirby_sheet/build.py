@@ -155,7 +155,6 @@ def _entry(obj) -> Entry:
 def _totals(hero) -> Totals:
     return Totals(
         total_points=float(hero.total_points),
-        available_points=float(hero.available_points),
         base_points=float(hero.base_points),
         complication_points=float(hero.disad_points),
         experience=float(hero.experience),

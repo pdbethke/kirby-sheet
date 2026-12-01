@@ -99,7 +99,7 @@ def _hero(**kw):
                 notes4="Note-4", notes5="Note-5",
                 characteristics=[], powers=[], skills=[], perks=[], talents=[],
                 complications=[], martial_arts=[], equipment=[],
-                total_points=276.0, available_points=39.0, base_points=270,
+                total_points=276.0, base_points=270,
                 disad_points=40, experience=5,
                 disads_used=38, complications_shortfall=2.0,
                 spendable_points=273.0, points_unspent=-3.0)
@@ -170,8 +170,9 @@ def test_every_section_is_present_even_when_empty():
 
 
 def test_totals_are_carried_across():
-    s = build_sheet(_hero(total_points=276.0, available_points=39.0))
-    assert (s.totals.total_points, s.totals.available_points) == (276.0, 39.0)
+    s = build_sheet(_hero(total_points=276.0))
+    assert s.totals.total_points == 276.0
+    assert not hasattr(s.totals, "available_points")
 
 
 def test_each_characteristic_field_takes_its_own_source():
@@ -208,7 +209,6 @@ def test_each_totals_field_takes_its_own_source():
     swap between them (as `disad_points`/`base_points` were) is caught."""
     t = build_sheet(_hero()).totals
     assert t.total_points == 276.0
-    assert t.available_points == 39.0
     assert t.base_points == 270
     assert t.complication_points == 40
     assert t.experience == 5
@@ -338,7 +338,7 @@ def test_the_round_tripped_character_reloads_unchanged(tmp_path):
     assert target_sheet.identity.name == source_sheet.identity.name
     assert target_sheet.identity.name != ""
     assert target_sheet.totals.total_points == source_sheet.totals.total_points
-    assert target_sheet.totals.available_points == source_sheet.totals.available_points
+    assert target_sheet.totals.points_unspent == source_sheet.totals.points_unspent
     assert len(target_sheet.characteristics) == len(source_sheet.characteristics)
     assert ([(s.name, len(s.entries)) for s in target_sheet.sections]
             == [(s.name, len(s.entries)) for s in source_sheet.sections])
@@ -384,9 +384,9 @@ def test_the_round_trip_normalises_bom_and_line_endings(tmp_path):
 # --- the 6E points model, against real characters --------------------------
 #
 # Expected values independently verified from the HDC files (see the totals
-# brief). HD's own `available_points` reports these same three characters as
-# 100, 120.5 and 39 -- the 5E-style figure, which stays on Totals untouched
-# but is NOT what these assertions check. `points_unspent` is the 6E figure:
+# brief). Hero Designer's own figure, which adds Complications on top, says
+# 100, 120.5 and 39 for these three; the sheet does not carry it.
+# `points_unspent` is the 6E figure:
 # it must read 0 for Ravel (exactly on budget), 0.5 for PowerLad (a fraction
 # that a narrowing int() would erase), and -1 for Bokor (over budget, and
 # unclamped).
@@ -421,7 +421,6 @@ def test_ravel_is_built_exactly_to_the_6e_pool():
     assert t.spendable_points == 450.0
     assert t.total_points == 450.0
     assert t.points_unspent == 0.0
-    assert t.available_points == 100.0   # HD's 5E-style figure, unchanged
 
 
 @_needs_powerlad
@@ -433,7 +432,6 @@ def test_powerlad_has_half_a_point_unspent_not_zero():
     assert t.spendable_points == 400.0
     assert t.total_points == 399.5
     assert t.points_unspent == 0.5
-    assert t.available_points == 120.5   # HD's 5E-style figure, unchanged
 
 
 @_needs_bokor
@@ -448,4 +446,3 @@ def test_bokor_is_overspent_by_exactly_one_point():
     assert t.spendable_points == 275.0
     assert t.total_points == 276.0
     assert t.points_unspent == -1.0
-    assert t.available_points == 39.0   # HD's 5E-style figure, unchanged

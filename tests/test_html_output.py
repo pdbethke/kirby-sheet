@@ -262,12 +262,12 @@ def test_totals_fractional_value_survives():
 #
 # Bokor's real values (verified independently from the HDC file, see the
 # totals brief): 270 Total Points, +5 Experience, 40/40 Complications,
-# 275 Spendable, 276 Spent, -1 Unspent. HD would report these as 39 (its
-# 5E-style `available_points`) -- these tests must never accept that number
-# in place of the 6E one.
+# 275 Spendable, 276 Spent, -1 Unspent. Hero Designer's own figure adds the
+# Complications on top and says 39 -- these tests must never accept that
+# number in place of the 6E one.
 
 def _bokor_totals(**kw):
-    base = dict(total_points=276.0, available_points=39.0, base_points=270.0,
+    base = dict(total_points=276.0, base_points=270.0,
                 complication_points=40.0, experience=5.0,
                 complications_taken=40.0, complications_shortfall=0.0,
                 spendable_points=275.0, points_unspent=-1.0)
@@ -299,7 +299,7 @@ def test_unspent_is_negative_and_marked_over_budget_not_merely_a_minus_sign():
 def test_unspent_zero_is_shown_for_an_exactly_built_character():
     """Ravel: built exactly to the 6E pool. An omitted Unspent line would be
     ambiguous between "complete" and "this backend dropped the field"."""
-    totals = Totals(total_points=450.0, available_points=100.0,
+    totals = Totals(total_points=450.0,
                     base_points=400.0, complication_points=100.0,
                     experience=50.0, complications_taken=100.0,
                     complications_shortfall=0.0, spendable_points=450.0,
@@ -326,7 +326,7 @@ def test_a_shortfall_reduces_spendable_and_explains_itself():
     to reach it: taking only 20 of a 40-point Matching Complications target
     costs 20 points, so Spendable (255) is 20 below Total Points (270), and
     the Complications row says what that cost."""
-    totals = Totals(total_points=200.0, available_points=0.0,
+    totals = Totals(total_points=200.0,
                     base_points=270.0, complication_points=40.0,
                     experience=5.0, complications_taken=20.0,
                     complications_shortfall=20.0, spendable_points=255.0,
@@ -353,7 +353,7 @@ def test_excess_complications_grant_no_increase_to_spendable():
     shortfall, and no bonus for the excess either) -- 44 taken against a
     40-point target still spends against a 270-point Total Points figure,
     not 274."""
-    totals = Totals(total_points=270.0, available_points=44.0,
+    totals = Totals(total_points=270.0,
                     base_points=270.0, complication_points=40.0,
                     experience=0.0, complications_taken=44.0,
                     complications_shortfall=0.0, spendable_points=270.0,
@@ -381,16 +381,6 @@ def test_points_block_precedes_the_characteristics_table_in_document_order():
     points_index = out.index("<h2>Points</h2>")
     table_index = out.index("A-Characteristic")
     assert points_index < table_index
-
-
-def test_json_still_carries_hds_available_points_alongside_the_6e_figure():
-    """Not this module's job to serialise JSON, but the Totals dataclass IS
-    this module's business -- available_points must survive untouched on the
-    object the HTML backend reads from, distinct from points_unspent."""
-    totals = _bokor_totals()
-    assert totals.available_points == 39.0
-    assert totals.points_unspent == -1.0
-    assert totals.available_points != totals.points_unspent
 
 
 # --- title ----------------------------------------------------------------

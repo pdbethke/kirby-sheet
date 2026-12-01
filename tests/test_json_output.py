@@ -55,20 +55,16 @@ def test_indent_none_produces_one_line():
     assert "\n" not in out
 
 
-# --- the 6E points fields, alongside HD's own ------------------------------
+# --- the points fields: 6E only --------------------------------------------
 #
-# JSON is the full record: both `available_points` (HD's 5E-style figure)
-# and `points_unspent` (the 6E figure) must be present, with their DIFFERENT
-# values -- a test that could not tell the two apart would be worthless
-# here, since a serialiser bug that dropped one and duplicated the other
-# would still show "some number" in the document.
+# A character's Total Points include its Matching Complications (6E1 p.30,
+# p.269). Hero Designer's own "available" figure adds them on top, and the
+# JSON used to carry it: a site write-up built its budget from it and called
+# a 320-point build 250 (2026-12-01). The record carries only the 6E figures.
 
-def test_totals_carries_both_hds_figure_and_the_6e_figure_distinctly():
-    doc = _doc(available_points=39.0, points_unspent=-1.0)
-    totals = doc["totals"]
-    assert totals["available_points"] == 39.0
-    assert totals["points_unspent"] == -1.0
-    assert totals["available_points"] != totals["points_unspent"]
+def test_totals_carries_no_figure_that_adds_complications_on_top():
+    doc = _doc(points_unspent=-1.0)
+    assert "available_points" not in doc["totals"]
 
 
 def test_totals_carries_every_6e_field():

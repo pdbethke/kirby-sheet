@@ -24,7 +24,7 @@ from kirby_sheet.engine import (get_long_value, swap_all_long_values,
 MODES = ("RUNNING", "SWIMMING", "LEAPING", "FLIGHT", "GLIDING", "SWINGING",
          "TELEPORTATION", "TUNNELING")
 
-#: 6E prints metres; 5E prints inches. This backend targets 6E only.
+#: 6E prints metres. This backend is 6E only.
 UNIT = "m"
 
 

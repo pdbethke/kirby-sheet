@@ -15,10 +15,10 @@ from kirby_cost.util.rounder import round_half_up
 
 from kirby_sheet.engine import swap_value
 
-#: 5E adds EGO/5 to Mental Defence when the character owns a Mental Defence
-#: power; 6E never does (HTMLWriter.java:2271, `if (!is6E)`). This backend
-#: targets 6E only, so that branch is not ported -- and `add_ego` is therefore
-#: permanently False, which is why the EGO arm of the 6E code below is dead.
+#: 6E never adds EGO to Mental Defence. HD's writer has a branch that does,
+#: for other editions (HTMLWriter.java:2271, `if (!is6E)`); this backend is
+#: 6E only, so it is not ported -- and `add_ego` is therefore permanently
+#: False, which is why the EGO arm of the code below is dead.
 IS_6E = True
 
 

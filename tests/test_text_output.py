@@ -236,7 +236,7 @@ def test_section_column_labels_sit_over_the_columns_they_name():
 # --- footer / identity ----------------------------------------------------
 
 def test_footer_states_the_character_s_cost():
-    totals = Totals(total_points=350.0, available_points=39.0,
+    totals = Totals(total_points=350.0,
                     base_points=300.0, complication_points=50.0,
                     experience=25.0, complications_taken=50.0,
                     complications_shortfall=0.0, spendable_points=350.0,
@@ -253,7 +253,7 @@ def test_footer_states_the_character_s_cost():
 def test_footer_shows_negative_unspent_marked_over_budget():
     """Terminal output has no colour cue to fall back on -- the word "over"
     must be in the text itself."""
-    totals = Totals(total_points=276.0, available_points=39.0,
+    totals = Totals(total_points=276.0,
                     base_points=270.0, complication_points=40.0,
                     experience=5.0, complications_taken=40.0,
                     complications_shortfall=0.0, spendable_points=275.0,
@@ -264,7 +264,7 @@ def test_footer_shows_negative_unspent_marked_over_budget():
 
 
 def test_footer_shortfall_explains_itself():
-    totals = Totals(total_points=200.0, available_points=0.0,
+    totals = Totals(total_points=200.0,
                     base_points=270.0, complication_points=40.0,
                     experience=5.0, complications_taken=20.0,
                     complications_shortfall=20.0, spendable_points=255.0,

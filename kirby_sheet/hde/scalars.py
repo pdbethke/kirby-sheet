@@ -19,8 +19,8 @@ from kirby_cost.util.rounder import round_half_up, round_up
 
 from kirby_sheet.engine import swap_value
 
-#: This backend targets the 6E template only (5E and the is6E branches are
-#: out of scope by design, see the spec). Java reads it from the active
+#: This backend is 6E only (HD's other-edition branches are out of scope by
+#: design, see the spec). Java reads it from the active
 #: template; here it is a constant so the branch it selects is visible rather
 #: than hidden behind a lookup that can only answer one way.
 IS_6E = True

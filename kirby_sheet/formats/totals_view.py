@@ -15,10 +15,8 @@ off `Totals` -- it does not derive them. Those come from kirby-cost's own
 6E properties (see kirby_cost.io.hdc_loader.LoadedHero), which implement the
 printed rule (6E1 p.30, p.269): Complications never ADD points in 6E --
 `base_points` already includes the Matching Complications target, and
-falling short of it subtracts 1:1. `available_points` -- HD's older,
-oracle-verified 5E-style figure, where Complications add to the pool --
-stays on `Totals` untouched and is not part of this block; it is carried
-into JSON only (see as_json.py, which serialises the whole Totals object).
+falling short of it subtracts 1:1. Hero Designer's own "available"
+figure, which adds them on top, is not carried at all.
 """
 from __future__ import annotations
 
