@@ -17,6 +17,15 @@ _needs_character = pytest.mark.skipif(
 )
 
 
+def _needs_the_character(hero):
+    """A characteristic's value, total and roll count what the CHARACTER adds
+    to it (a speedster's Running power, a brick's STR power), so kirby-cost
+    can only answer them when handed the character: called without one,
+    `value_display()` reads the bare characteristic (2026-12-01: a +20m
+    Running power left the JSON sheet at 16m while the .hde sheet said 36m)."""
+    assert hero is not None, "read without the character"
+
+
 class MockCharacteristic:
     """Stub characteristic matching the shape of real kirby-cost Characteristic."""
     def __init__(self, xmlid="STR", display="STR", characteristic_value=5.0, get_base_value=10.0,
@@ -34,16 +43,20 @@ class MockCharacteristic:
         for k, v in kw.items():
             setattr(self, k, v)
 
-    def characteristic_value(self):
+    def characteristic_value(self, hero):
+        _needs_the_character(hero)
         return self._characteristic_value
 
-    def get_base_value(self):
+    def get_base_value(self, hero):
+        _needs_the_character(hero)
         return self._get_base_value
 
-    def value_display(self):
+    def value_display(self, hero):
+        _needs_the_character(hero)
         return self._value_display
 
-    def roll(self):
+    def roll(self, hero):
+        _needs_the_character(hero)
         return self._roll
 
 
@@ -104,6 +117,14 @@ def test_a_characteristic_row_takes_its_display_strings_verbatim():
     them here would be re-deriving a value that has a source of truth."""
     s = build_sheet(_hero(characteristics=[_char(value_display="15", roll="12-")]))
     assert (s.characteristics[0].total, s.characteristics[0].roll) == ("15", "12-")
+
+
+def test_a_characteristic_is_read_with_the_character():
+    """The JSON row asks kirby-cost what the .hde renderer asks
+    (`hde.characteristics._general`): every number given the character."""
+    hero = _hero(characteristics=[_char()])
+    row = build_sheet(hero).characteristics[0]
+    assert row.total == "15"
 
 
 def test_characteristic_numbers_are_floats_not_truncated():

@@ -32,7 +32,7 @@ def build_sheet(hero) -> Sheet:
     """A Sheet for one character."""
     return Sheet(
         identity=_identity(hero),
-        characteristics=tuple(_characteristic(c) for c in hero.characteristics),
+        characteristics=tuple(_characteristic(c, hero) for c in hero.characteristics),
         sections=tuple(Section(name=name,
                                entries=tuple(_entry(o) for o in getattr(hero, attr, ()) or ()))
                        for name, attr in _SECTIONS),
@@ -101,22 +101,27 @@ def _identity(hero) -> Identity:
     )
 
 
-def _characteristic(char) -> CharacteristicRow:
+def _characteristic(char, hero) -> CharacteristicRow:
     """One characteristic row.
 
     `total` and `roll` are taken verbatim: kirby-cost already produces them as
     display strings ("15", "12-"), and formatting them again here would be
     doing twice, differently, what is already exact.
+
+    Every number is read WITH the character, as the .hde renderer reads it
+    (`hde.characteristics._general`): what a characteristic totals includes
+    what the character's powers add to it (a speedster's Running power), and
+    read without him kirby-cost answers for the bare characteristic.
     """
     return CharacteristicRow(
         xmlid=char.xmlid or "",
         name=char.display or "",
-        value=float(char.characteristic_value()),
-        base=float(char.get_base_value()),
+        value=float(char.characteristic_value(hero)),
+        base=float(char.get_base_value(hero)),
         cost=float(char.real_cost),
         active_cost=float(char.active_cost),
-        total=char.value_display() or "",
-        roll=char.roll() or "",
+        total=char.value_display(hero) or "",
+        roll=char.roll(hero) or "",
         notes=char.display_notes or "",
     )
 
