@@ -107,8 +107,8 @@ class Totals:
     """The numbers a totals area shows.
 
     `complications_taken`, `complications_shortfall`, `spendable_points`
-    and `points_unspent` implement the printed 6E rule (6E1 p.30,
-    p.269): `base_points` already includes the Matching Complications
+    and `points_unspent` implement the printed 6E rule (6E1 p.28,
+    p.267): `base_points` already includes the Matching Complications
     target, falling short of it subtracts 1:1, and `points_unspent` is
     deliberately unclamped -- an overspent character reads negative.
     """

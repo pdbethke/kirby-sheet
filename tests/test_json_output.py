@@ -57,8 +57,8 @@ def test_indent_none_produces_one_line():
 
 # --- the points fields: 6E only --------------------------------------------
 #
-# A character's Total Points include its Matching Complications (6E1 p.30,
-# p.269). Hero Designer's own "available" figure adds them on top, and the
+# A character's Total Points include its Matching Complications (6E1 p.28,
+# p.267). Hero Designer's own "available" figure adds them on top, and the
 # JSON used to carry it: a site write-up built its budget from it and called
 # a 320-point build 250 (2026-12-01). The record carries only the 6E figures.
 

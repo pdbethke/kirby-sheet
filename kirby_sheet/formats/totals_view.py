@@ -13,7 +13,7 @@ and a visible "(over budget)" marker on a negative Unspent. It reads
 `spendable_points`, `points_unspent` and `complications_shortfall` straight
 off `Totals` -- it does not derive them. Those come from kirby-cost's own
 6E properties (see kirby_cost.io.hdc_loader.LoadedHero), which implement the
-printed rule (6E1 p.30, p.269): Complications never ADD points in 6E --
+printed rule (6E1 p.28, p.267): Complications never ADD points in 6E --
 `base_points` already includes the Matching Complications target, and
 falling short of it subtracts 1:1. Hero Designer's own "available"
 figure, which adds them on top, is not carried at all.
@@ -28,7 +28,7 @@ def points_block_rows(totals: Totals) -> tuple[tuple[str, str], ...]:
 
     - "Total Points" is `base_points` -- in 6E this is the Total Points
       figure, already inclusive of the Matching Complications target
-      (6E1 p.269: "400 Total Points, including 75 points' worth of Matching
+      (6E1 p.267: "400 Total Points, including 75 points' worth of Matching
       Complications").
     - "Complications" reads `taken / matching`, which makes a shortfall
       self-evident without a separate "shortfall: 0" line that would be
